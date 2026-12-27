@@ -56,7 +56,8 @@
       "matchManagers": ["github-actions"],
       "groupName": "actions",
       "rangeStrategy": "auto",
-      "semanticCommitType": "chore"
+      "semanticCommitType": "chore",
+      "automerge": true
     },
     {
       "matchManagers": ["copier"],
