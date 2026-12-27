@@ -33,7 +33,8 @@
       "groupName": "minor updates"
     },
     {
-      "matchDepTypes": ["dev-dependencies", "dev"],
+      "description": "Assumes each repo's pyproject.toml declares at most one PEP 735 [dependency-groups] table, named 'dev'. Renovate's poetry manager tags *every* PEP 735 group with depType 'dependency-groups' regardless of its name (the actual group name is only available internally as managerData.depGroup, which packageRules cannot match on). If a repo ever adds a second PEP 735 group (e.g. 'docs', 'test'), this rule will also automerge that group's deps unless it's split out via matchPackageNames or moved to tool.poetry.group.<name>.dependencies instead.",
+      "matchDepTypes": ["dev-dependencies", "dev", "dependency-groups"],
       "groupName": "dev dependencies",
       "automerge": true,
       "rangeStrategy": "bump",
