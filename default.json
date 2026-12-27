@@ -34,11 +34,10 @@
       "groupName": "minor updates"
     },
     {
-      "description": "Assumes each repo's pyproject.toml declares at most one PEP 735 [dependency-groups] table, named 'dev'. Renovate's poetry manager tags *every* PEP 735 group with depType 'dependency-groups' regardless of its name (the actual group name is only available internally as managerData.depGroup, which packageRules cannot match on). If a repo ever adds a second PEP 735 group (e.g. 'docs', 'test'), this rule will also automerge that group's deps unless it's split out via matchPackageNames or moved to tool.poetry.group.<name>.dependencies instead.",
+      "description": "Assumes each repo's pyproject.toml declares at most one PEP 735 [dependency-groups] table, named 'dev'. Renovate's poetry manager tags *every* PEP 735 group with depType 'dependency-groups' regardless of its name (the actual group name is only available internally as managerData.depGroup, which packageRules cannot match on). If a repo ever adds a second PEP 735 group (e.g. 'docs', 'test'), this rule will also automerge that group's deps unless it's split out via matchPackageNames or moved to tool.poetry.group.<name>.dependencies instead. No rangeStrategy override here -- inherits the global 'update-lockfile' default deliberately: 'bump' was tried and caused Renovate to rewrite pyproject.toml's dev-dependency ranges without correctly recomputing poetry.lock's content-hash, leaving the lockfile looking stale to poetry itself (masked by CI venv caching, but real -- see AmpelAstro/Ampel-ZTF-archive#35/#38). 'update-lockfile' only touches poetry.lock, never pyproject.toml, so there's no hash to get out of sync.",
       "matchDepTypes": ["dev-dependencies", "dev", "dependency-groups"],
       "groupName": "dev dependencies",
       "automerge": true,
-      "rangeStrategy": "bump",
       "semanticCommitType": "chore"
     },
     {
