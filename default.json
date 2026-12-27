@@ -48,6 +48,17 @@
       "semanticCommitType": "fix"
     },
     {
+      "description": "The 'python' rule above only widens the ceiling (e.g. ^3.10 -> >=3.10,<3.16), so the declared floor in pyproject.toml ([tool.poetry.dependencies] python = ...) never drops old-version support on its own. This rule specifically targets that floor (matchManagers: poetry/pep621 isolates it from the unrelated CI-pinned python-version bumps tracked via the regex/github-actions managers, which should keep updating immediately to catch new-version incompatibilities early, not wait years). rangeStrategy: bump lets Renovate actually rewrite the floor forward; minimumReleaseAge is a deliberate proxy for 'the old floor is now EOL', since Renovate has no literal EOL-date matcher for packageRules -- CPython's support window is ~5 years, so requiring the newer minor to already be ~4 years old approximates 'the current floor just reached/is about to reach EOL'. automerge is explicitly off: dropping Python support is a real breaking change (affects downstream users, and the dependency line alone doesn't cover CI matrices, Docker base images, or PyPI trove classifiers), so this should always be a deliberate, reviewed PR, never silently merged.",
+      "matchManagers": ["poetry", "pep621"],
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "python",
+      "rangeStrategy": "bump",
+      "minimumReleaseAge": "4 years",
+      "automerge": false,
+      "semanticCommitType": "fix"
+    },
+    {
       "matchPackagePatterns": ["^ampel-.*"],
       "schedule": null,
       "groupName": "ampel packages",
