@@ -15,6 +15,7 @@
   },
   "masterIssue": true,
   "rangeStrategy": "update-lockfile",
+  "constraintsFiltering": "strict",
   "enabledManagers": [
       "github-actions"
     , "poetry"
