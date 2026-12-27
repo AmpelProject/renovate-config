@@ -10,7 +10,8 @@
   "platformAutomerge": true,
   "automergeType": "branch",
   "lockFileMaintenance": {
-    "enabled": false
+    "enabled": true,
+    "schedule": ["before 4am on monday"]
   },
   "masterIssue": true,
   "rangeStrategy": "update-lockfile",
@@ -63,6 +64,12 @@
     {
       "matchManagers": ["copier"],
       "groupName": "copier"
+    },
+    {
+      "description": "Silently refresh lockfiles weekly so transitive deps (e.g. pydantic-core) don't go stale enough to block things like new Python version support. Only produces a branch/PR when the regenerated lockfile actually differs; automergeType 'branch' (set globally) means a passing refresh merges straight to the base branch with no visible PR, and only surfaces as a PR if tests fail.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": true,
+      "groupName": "lock file maintenance"
     }
   ]
 }
